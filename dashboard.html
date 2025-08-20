@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Tickets - TMS</title>
+  <style>
+    /* Reset & Base Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      background: linear-gradient(135deg, #f0f4f8, #e3edf7);
+      color: #1a3a6e;
+    }
+
+    /* Header */
+    header {
+      background: #1a3a6e;
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    header h1 {
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    .user-nav {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .user-nav span {
+      font-size: 0.95rem;
+    }
+
+    .btn {
+      padding: 0.5rem 1rem;
+      border: none;
+      border-radius: 6px;
+      background: #fff;
+      color: #1a3a6e;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .btn:hover {
+      background: #e0e0e0;
+      transform: translateY(-1px);
+    }
+
+    /* Main Layout */
+    main {
+      max-width: 1000px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    @media (min-width: 768px) {
+      main {
+        grid-template-columns: 2fr 1fr;
+      }
+    }
+
+    /* Section Card */
+    .card {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+      border: 1px solid #e0e0e0;
+    }
+
+    .card h2 {
+      color: #1a3a6e;
+      margin-bottom: 1rem;
+      font-size: 1.4rem;
+      border-bottom: 2px solid #e0f2fe;
+      padding-bottom: 0.5rem;
+    }
+
+    /* Bookings Table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.5rem;
+    }
+
+    th, td {
+      padding: 0.75rem;
+      text-align: left;
+      border-bottom: 1px solid #eee;
+    }
+
+    th {
+      background: #f0f9ff;
+      color: #1a3a6e;
+      font-weight: 600;
+    }
+
+    tr:hover {
+      background: #f8fafc;
+    }
+
+    .status {
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .status.confirmed {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .status.pending {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .status.cancelled {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .action-btn {
+      background: #ef4444;
+      color: white;
+      border: none;
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    .action-btn:hover {
+      background: #dc2626;
+    }
+
+    /* Booking Form */
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      color: #333;
+      font-weight: 500;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: #1a3a6e;
+      box-shadow: 0 0 0 2px rgba(26, 58, 110, 0.2);
+    }
+
+    .submit-btn {
+      background: #1a3a6e;
+      color: white;
+      padding: 0.75rem 1rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      width: 100%;
+      font-size: 1rem;
+    }
+
+    .submit-btn:hover {
+      background: #152d5a;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      background: #1a3a6e;
+      color: white;
+      margin-top: 3rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🎫 Ticket Management System</h1>
+    <div class="user-nav">
+      <span>Welcome, <strong id="userName">User</strong>!</span>
+      <button onclick="logout()" class="btn">Logout</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Bookings Table -->
+    <section class="card">
+      <h2>📋 My Bookings</h2>
+      <table id="bookingsTable">
+        <thead>
+          <tr>
+            <th>Ticket ID</th>
+            <th>Route</th>
+            <th>Date</th>
+            <th>Seat</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Filled by JavaScript -->
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Booking Form -->
+    <section class="card">
+      <h2>➕ Book New Ticket</h2>
+      <form id="bookingForm">
+        <div class="form-group">
+          <label for="route">Route</label>
+          <select id="route" class="form-control" required>
+            <option value="">Select Route</option>
+            <option value="Dhaka-Chittagong">Dhaka → Chittagong</option>
+            <option value="Dhaka-Khulna">Dhaka → Khulna</option>
+            <option value="Chittagong-Sylhet">Chittagong → Sylhet</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="travelDate">Travel Date</label>
+          <input type="date" id="travelDate" class="form-control" required />
+        </div>
+        <div class="form-group">
+          <label for="seatNumber">Seat Number</label>
+          <input type="text" id="seatNumber" class="form-control" placeholder="e.g., A5" required />
+        </div>
+        <button type="submit" class="submit-btn">Book Ticket</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Ticket Management System | Database Management Project</p>
+  </footer>
+
+  <script>
+    // Mock user data
+    const username = localStorage.getItem('username') || 'Guest';
+    document.getElementById('userName').textContent = username;
+
+    // Mock bookings data
+    let bookings = [
+      { id: 1001, route: "Dhaka-Chittagong", date: "2025-04-05", seat: "A5", status: "Confirmed" },
+      { id: 1002, route: "Dhaka-Khulna", date: "2025-04-10", seat: "B3", status: "Pending" }
+    ];
+
+    // Display bookings
+    function renderBookings() {
+      const tbody = document.querySelector("#bookingsTable tbody");
+      tbody.innerHTML = "";
+      bookings.forEach(booking => {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td>${booking.id}</td>
+          <td>${booking.route}</td>
+          <td>${booking.date}</td>
+          <td>${booking.seat}</td>
+          <td><span class="status ${booking.status.toLowerCase()}">${booking.status}</span></td>
+          <td><button class="action-btn" onclick="cancelBooking(${booking.id})">Cancel</button></td>
+        `;
+        tbody.appendChild(row);
+      });
+    }
+
+    // Book new ticket
+    document.getElementById("bookingForm").onsubmit = function(e) {
+      e.preventDefault();
+      const route = document.getElementById("route").value;
+      const date = document.getElementById("travelDate").value;
+      const seat = document.getElementById("seatNumber").value;
+
+      const newBooking = {
+        id: 1000 + bookings.length + 1,
+        route,
+        date,
+        seat,
+        status: "Confirmed"
+      };
+
+      bookings.push(newBooking);
+      alert("✅ Ticket booked successfully!");
+      renderBookings();
+      this.reset();
+    };
+
+    // Cancel booking
+    window.cancelBooking = function(id) {
+      if (confirm("Are you sure you want to cancel this booking?")) {
+        bookings = bookings.map(b => {
+          if (b.id === id) b.status = "Cancelled";
+          return b;
+        });
+        alert(`🎫 Booking #${id} has been cancelled.`);
+        renderBookings();
+      }
+    };
+
+    // Logout
+    window.logout = function() {
+      if (confirm("Logout?")) {
+        localStorage.removeItem("username");
+        location.href = "login.html";
+      }
+    };
+
+    // Initialize
+    renderBookings();
+  </script>
+</body>
+</html>

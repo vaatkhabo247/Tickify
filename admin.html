@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Panel - TMS</title>
+    <style>
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #f0f4f8, #e3edf7);
+            color: #1a3a6e;
+        }
+
+        /* Header */
+        header {
+            background: #1a3a6e;
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .admin-nav {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .admin-nav span {
+            font-size: 0.95rem;
+            background: #fff;
+            color: #1a3a6e;
+            padding: 0.25rem 0.75rem;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 6px;
+            background: #fff;
+            color: #1a3a6e;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background: #e0e0e0;
+            transform: translateY(-1px);
+        }
+
+        /* Main Layout */
+        main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        @media (min-width: 992px) {
+            main {
+                grid-template-columns: 2fr 1fr;
+            }
+        }
+
+        /* Section Card */
+        .card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e0e0e0;
+        }
+
+        .card h2 {
+            color: #1a3a6e;
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+            border-bottom: 2px solid #e0f2fe;
+            padding-bottom: 0.5rem;
+        }
+
+        /* Table Styles */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 0.5rem;
+        }
+
+        th,
+        td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background: #f0f9ff;
+            color: #1a3a6e;
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background: #f8fafc;
+        }
+
+        .action-btn {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+
+        .action-btn:hover {
+            background: #dc2626;
+        }
+
+        .action-btn.edit {
+            background: #3b82f6;
+            margin-right: 0.5rem;
+        }
+
+        .action-btn.edit:hover {
+            background: #2563eb;
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #1a3a6e;
+            box-shadow: 0 0 0 2px rgba(26, 58, 110, 0.2);
+        }
+
+        .submit-btn {
+            background: #1a3a6e;
+            color: white;
+            padding: 0.75rem 1rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            width: 100%;
+            font-size: 1rem;
+        }
+
+        .submit-btn:hover {
+            background: #152d5a;
+        }
+
+        /* Reports Section */
+        #reportOutput {
+            background: #f8fafc;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            padding: 1rem;
+            font-family: monospace;
+            white-space: pre-wrap;
+            color: #333;
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background: #1a3a6e;
+            color: white;
+            margin-top: 3rem;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>🎫 Ticket Management System</h1>
+        <div class="admin-nav">
+            <span>Admin Panel</span>
+            <button onclick="logout()" class="btn">Logout</button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Routes Management -->
+        <section class="card">
+            <h2>⚙️ Manage Routes & Schedules</h2>
+            <form id="routeForm">
+                <div class="form-group">
+                    <label for="routeName">Route Name</label>
+                    <input type="text" id="routeName" class="form-control" placeholder="e.g., Dhaka → Chittagong"
+                        required />
+                </div>
+                <div class="form-group">
+                    <label for="departureTime">Departure Time</label>
+                    <input type="time" id="departureTime" class="form-control" required />
+                </div>
+                <div class="form-group">
+                    <label for="price">Price (BDT)</label>
+                    <input type="number" id="price" class="form-control" placeholder="e.g., 800" required />
+                </div>
+                <button type="submit" class="submit-btn">Add Route</button>
+            </form>
+
+            <table id="routesTable">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Route</th>
+                        <th>Departure</th>
+                        <th>Price</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Filled by JavaScript -->
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Reports -->
+        <section class="card">
+            <h2>📊 Booking Reports</h2>
+            <button onclick="generateReport()" class="submit-btn">Generate Daily Summary</button>
+            <div style="margin-top: 1rem;">
+                <pre id="reportOutput">📋 Reports will appear here...</pre>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Ticket Management System | Database Management Project</p>
+    </footer>
+
+    <script>
+        // Mock routes data
+        let routes = [
+            { id: 1, name: "Dhaka-Chittagong", time: "08:00", price: 800 },
+            { id: 2, name: "Dhaka-Khulna", time: "10:30", price: 600 },
+            { id: 3, name: "Chittagong-Sylhet", time: "14:00", price: 700 }
+        ];
+
+        // Display routes
+        function renderRoutes() {
+            const tbody = document.querySelector("#routesTable tbody");
+            tbody.innerHTML = "";
+            routes.forEach(r => {
+                const row = document.createElement("tr");
+                row.innerHTML = `
+          <td>${r.id}</td>
+          <td>${r.name}</td>
+          <td>${r.time}</td>
+          <td>৳${r.price}</td>
+          <td>
+            <button class="action-btn edit" onclick="editRoute(${r.id})">Edit</button>
+            <button class="action-btn" onclick="deleteRoute(${r.id})">Delete</button>
+          </td>
+        `;
+                tbody.appendChild(row);
+            });
+        }
+
+        // Add new route
+        document.getElementById("routeForm").onsubmit = function (e) {
+            e.preventDefault();
+            const name = document.getElementById("routeName").value;
+            const time = document.getElementById("departureTime").value;
+            const price = document.getElementById("price").value;
+
+            const newRoute = {
+                id: routes.length + 1,
+                name,
+                time,
+                price: parseFloat(price)
+            };
+
+            routes.push(newRoute);
+            alert("✅ Route added successfully!");
+            renderRoutes();
+            this.reset();
+        };
+
+        // Delete route
+        window.deleteRoute = function (id) {
+            if (confirm(`Delete route #${id}? This cannot be undone.`)) {
+                routes = routes.filter(r => r.id !== id);
+                alert(`🗑️ Route #${id} deleted.`);
+                renderRoutes();
+            }
+        };
+
+        // Edit route (placeholder)
+        window.editRoute = function (id) {
+            const route = routes.find(r => r.id === id);
+            if (route) {
+                document.getElementById("routeName").value = route.name;
+                document.getElementById("departureTime").value = route.time;
+                document.getElementById("price").value = route.price;
+                // Remove the old route
+                routes = routes.filter(r => r.id !== id);
+                renderRoutes();
+                window.scrollTo(0, 0);
+            }
+        };
+
+        // Generate report
+        window.generateReport = function () {
+            const output = document.getElementById("reportOutput");
+            const totalBookings = 142;
+            const revenue = totalBookings * 834; // avg price
+            const report = `
+📅 DAILY SALES REPORT
+======================
+• Total Bookings: ${totalBookings}
+• Revenue: ৳${revenue.toLocaleString()}
+• Top Route: Dhaka-Chittagong (68 bookings)
+• Cancellation Rate: 4.2%
+• Peak Booking Time: 7:00 PM
+• Generated: ${new Date().toLocaleString()}
+      `;
+            output.textContent = report;
+        };
+
+        // Logout
+        window.logout = function () {
+            if (confirm("Logout from admin panel?")) {
+                localStorage.removeItem("username");
+                localStorage.removeItem("role");
+                location.href = "login.html";
+            }
+        };
+
+        // Initialize
+        renderRoutes();
+    </script>
+</body>
+
+</html>

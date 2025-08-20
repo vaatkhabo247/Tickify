@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ticket Management System</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* Modern Design Styles */
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      background: linear-gradient(135deg, #e0f2fe, #f0f9ff);
+      color: #1a3a6e;
+    }
+
+    .hero {
+      background: white;
+      padding: 4rem 2rem;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      margin: 2rem auto;
+      max-width: 800px;
+      text-align: center;
+    }
+
+    .hero h2 {
+      font-size: 2.5rem;
+      color: #1a3a6e;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: #4b5563;
+      margin-bottom: 1.5rem;
+    }
+
+    .cta-button {
+      display: inline-block;
+      background: #1a3a6e;
+      color: white;
+      padding: 0.75rem 1.5rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background 0.3s ease;
+    }
+
+    .cta-button:hover {
+      background: #152d5a;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin: 3rem auto;
+      max-width: 1000px;
+      padding: 0 2rem;
+    }
+
+    .feature-card {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      border-left: 4px solid #1a3a6e;
+      transition: transform 0.3s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .feature-card h3 {
+      color: #1a3a6e;
+      margin-bottom: 0.8rem;
+    }
+
+    .feature-card p {
+      color: #4b5563;
+      font-size: 0.95rem;
+    }
+
+    .icon {
+      width: 24px;
+      height: 24px;
+      display: inline-block;
+      margin-right: 0.5rem;
+      vertical-align: middle;
+    }
+
+    footer {
+      background: #1a3a6e;
+      color: white;
+      text-align: center;
+      padding: 1.5rem;
+      margin-top: 3rem;
+    }
+  </style>
+</head>
+<body>
+  <header style="background: #1a3a6e; color: white; padding: 1rem; text-align: center;">
+    <h1>🎫 Ticket Management System</h1>
+    <nav>
+      <button onclick="location.href='login.html'" class="btn-primary">Login</button>
+      <button onclick="location.href='dashboard.html'" class="btn-primary">My Tickets</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h2>Fast, Secure & Paperless Ticketing</h2>
+      <p>Automate bookings, eliminate errors, and improve user experience with our web-based solution.</p>
+      <a href="login.html" class="cta-button">Get Started</a>
+    </section>
+
+    <section class="features">
+      <div class="feature-card">
+        <span class="icon">🚀</span>
+        <h3>Book Tickets</h3>
+        <p>Select routes, choose seats, and confirm instantly with real-time availability.</p>
+      </div>
+      <div class="feature-card">
+        <span class="icon">❌</span>
+        <h3>Cancel Easily</h3>
+        <p>Cancel bookings with a single click. No more waiting in queues.</p>
+      </div>
+      <div class="feature-card">
+        <span class="icon">📊</span>
+        <h3>Admin Panel</h3>
+        <p>Manage schedules, view transactions, and control system settings.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Ticket Management System || Database Management Project</p>
+  </footer>
+</body>
+</html>
